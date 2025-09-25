@@ -1,0 +1,30 @@
+{
+  "name": "dyss-functions",
+  "version": "1.0.0",
+  "description": "Backend Cloud Functions for dyss project",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "firebase deploy --only functions",
+    "lint": "echo 'Linting skipped for now'",
+    "build": "echo 'Build completed'"
+  },
+  "dependencies": {
+    "@google-cloud/secret-manager": "^6.1.0",
+    "dyss": "file:..",
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^4.8.0",
+    "openai": "^4.28.4"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "keywords": [
+    "firebase",
+    "cloud-functions",
+    "openai",
+    "ai-analysis"
+  ],
+  "author": "dyss team",
+  "license": "ISC"
+}

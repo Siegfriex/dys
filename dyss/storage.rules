@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // images 폴더의 파일은 누구나 읽기/쓰기 가능 (최대 5MB)
+    // 프로덕션에서는 인증 로직을 추가해야 함
+    match /images/{allPaths=**} {
+      allow read, write: if request.resource.size < 5 * 1024 * 1024;
+    }
+  }
+}
