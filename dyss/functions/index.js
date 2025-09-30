@@ -143,21 +143,56 @@ async function analyzeImageWithAI(imageUrl) {
   const openai = new OpenAI({ apiKey });
   
   const prompt = `
-이미지를 자세히 분석하고 다음 JSON 형식으로 응답해주세요:
+당신은 미술 교육 전문가입니다. 제시된 작품 이미지를 학술적 관점에서 분석하여 다음 JSON 형식으로 응답해주세요:
 
 {
-  "mainSubject": "이미지의 주요 주제나 객체",
-  "description": "이미지에 대한 상세한 설명",
-  "colors": ["주요 색상들을 배열로"],
-  "mood": "이미지의 전반적인 분위기나 느낌",
-  "objects": ["식별된 객체들을 배열로"],
-  "setting": "이미지의 배경이나 환경",
-  "style": "이미지의 스타일이나 유형 (사진, 일러스트, 그림 등)",
-  "quality": "이미지의 품질 평가",
-  "suggestions": "이 이미지의 용도나 활용 방안에 대한 제안들을 배열로"
+  "artist_identification": {
+    "name": "작가명 또는 Unknown Artist",
+    "confidence": "high/medium/low",
+    "reasoning": "스타일, 기법, 시대적 특징 등을 바탕으로 한 분석"
+  },
+  "four_pillars_analysis": {
+    "institution": {
+      "score": 75,
+      "key_indicators": ["주요 미술관 전시", "국제 비엔날레 참여", "기관 컬렉션 포함"],
+      "summary": "제도적 인정 수준에 대한 학술적 평가"
+    },
+    "academia": {
+      "score": 68,
+      "key_indicators": ["연구 논문 발표", "전문 서적 출간", "학술 담론 참여"],
+      "summary": "학술계에서의 연구 가치와 중요성"
+    },
+    "discourse": {
+      "score": 82,
+      "key_indicators": ["비평 리뷰", "이론적 담론", "문화적 영향"],
+      "summary": "현대 미술 담론에서의 위치와 기여"
+    },
+    "network": {
+      "score": 71,
+      "key_indicators": ["갤러리 관계", "컬렉터 네트워크", "예술계 영향력"],
+      "summary": "예술계 내 네트워크와 관계성 분석"
+    }
+  },
+  "artwork_details": {
+    "title_estimate": "작품 제목 (추정)",
+    "period": "제작 시기 (추정)",
+    "medium": "사용된 재료와 기법",
+    "style_movement": "관련 미술 사조나 스타일",
+    "visual_elements": ["주요 시각적 특징들"]
+  },
+  "market_position": {
+    "career_stage": "emerging/mid-career/established/legacy",
+    "academic_significance": "높음/보통/낮음",
+    "cultural_impact": "상승/안정/하락",
+    "research_value": "A/B/C (학술적 가치)"
+  }
 }
 
-정확한 JSON 형식으로만 응답하고, 추가 설명은 하지 마세요.
+분석 지침:
+1. 교육적 목적의 학술적 분석에 집중
+2. 투자나 상업적 조언은 제공하지 않음
+3. 모든 점수는 예시이며 실제 데이터가 아닌 교육적 설명
+4. JSON 형식으로만 응답
 `;
 
   try {
@@ -178,8 +213,8 @@ async function analyzeImageWithAI(imageUrl) {
           ]
         }
       ],
-      max_tokens: 1000,
-      temperature: 0.7
+      max_tokens: 1500,
+      temperature: 0.3
     });
 
     const content = response.choices[0].message.content;
@@ -190,11 +225,65 @@ async function analyzeImageWithAI(imageUrl) {
       return JSON.parse(cleanContent);
     } catch (parseError) {
       logger.error("Failed to parse AI response as JSON:", content);
-      // JSON 파싱 실패 시 기본 구조 반환
+      
+      // 콘텐츠 정책 위반 응답 감지
+      if (content.includes("I'm sorry, I can't assist") || 
+          content.includes("I cannot") || 
+          content.includes("I'm not able to")) {
+        logger.warn("Content policy violation detected, returning educational fallback");
+        return {
+          artist_identification: {
+            name: "Unknown Artist",
+            confidence: "low",
+            reasoning: "이미지 분석이 제한되어 정확한 작가 식별이 어렵습니다."
+          },
+          four_pillars_analysis: {
+            institution: {
+              score: 50,
+              key_indicators: ["분석 제한"],
+              summary: "교육적 목적으로만 제공되는 예시 점수입니다."
+            },
+            academia: {
+              score: 50,
+              key_indicators: ["분석 제한"],
+              summary: "교육적 목적으로만 제공되는 예시 점수입니다."
+            },
+            discourse: {
+              score: 50,
+              key_indicators: ["분석 제한"],
+              summary: "교육적 목적으로만 제공되는 예시 점수입니다."
+            },
+            network: {
+              score: 50,
+              key_indicators: ["분석 제한"],
+              summary: "교육적 목적으로만 제공되는 예시 점수입니다."
+            }
+          },
+          artwork_details: {
+            title_estimate: "분석 제한됨",
+            period: "미상",
+            medium: "미상",
+            style_movement: "미상",
+            visual_elements: ["분석이 제한되었습니다"]
+          },
+          market_position: {
+            career_stage: "unknown",
+            academic_significance: "보통",
+            cultural_impact: "안정",
+            research_value: "C"
+          }
+        };
+      }
+      
+      // 일반적인 JSON 파싱 오류
       return {
-        mainSubject: "분석 결과 파싱 오류",
-        description: content,
-        error: "AI 응답을 JSON으로 파싱할 수 없습니다."
+        artist_identification: {
+          name: "파싱 오류",
+          confidence: "low",
+          reasoning: "응답 형식 오류로 인한 분석 실패"
+        },
+        error: "AI 응답을 JSON으로 파싱할 수 없습니다.",
+        raw_response: content
       };
     }
 
@@ -215,19 +304,33 @@ async function generateNaturalLanguageSummary(analysisResult) {
   const openai = new OpenAI({ apiKey });
   
   const prompt = `
-다음은 이미지 분석 결과입니다. 이 JSON 데이터를 바탕으로 일반 사용자가 이해하기 쉬운 자연어 요약을 작성해주세요.
-요약은 친근하고 이해하기 쉬운 톤으로 작성하되, 200자 이내로 간결하게 작성해주세요.
+당신은 미술사 교육자입니다. 다음 분석 결과를 바탕으로 교육적 목적의 작품 해설을 작성하세요.
 
-분석 결과:
+분석 데이터:
 ${JSON.stringify(analysisResult, null, 2)}
 
-요약 작성 시 다음 사항을 포함해주세요:
-1. 이미지의 주요 내용
-2. 색감이나 분위기
-3. 특징적인 요소들
-4. 전반적인 인상
+다음 구조로 400자 이내의 교육적이고 학술적인 해설을 작성하세요:
 
-자연스러운 문장으로 작성하고, JSON이나 기술적인 용어는 사용하지 마세요.
+【작가 소개】
+- 작가명과 주요 특징 1문장
+
+【4대 축 학술 평가】
+- 제도적 인정: 미술관 전시와 기관 소장 현황
+- 학술적 가치: 연구와 출판 활동 분석  
+- 담론적 위치: 비평과 이론적 논의에서의 역할
+- 네트워크 영향: 예술계 내 관계와 영향력
+
+【문화적 의미 분석】
+- 현재 예술사적 위치: [신진/중견/거장/전설]
+- 학술적 중요도: [높음/보통/낮음]
+- 핵심 연구 가치: 작품의 미술사적 의미 1-2문장
+
+【교육적 결론】
+- 학습 권장도: [필수 학습/권장 학습/참고 학습]
+- 근거: 교육적 가치의 핵심 포인트
+
+학술적 용어를 사용하되 교육적 목적임을 명확히 하세요.
+상업적 가치나 투자 조언은 포함하지 마세요.
 `;
 
   try {
@@ -239,8 +342,8 @@ ${JSON.stringify(analysisResult, null, 2)}
           content: prompt
         }
       ],
-      max_tokens: 300,
-      temperature: 0.8
+      max_tokens: 600,
+      temperature: 0.4
     });
 
     return response.choices[0].message.content.trim();

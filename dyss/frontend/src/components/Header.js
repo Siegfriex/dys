@@ -6,7 +6,7 @@ function Header() {
     <header className="header">
       <div className="header-container">
         <div className="logo">
-          <span className="logo-text">dyss.</span>
+          <span className="logo-text">DC1</span>
         </div>
         <nav className="nav-menu">
           <button className="nav-button">DEFINE</button>

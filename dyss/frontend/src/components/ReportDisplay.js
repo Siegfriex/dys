@@ -6,7 +6,7 @@ function ReportDisplay({ result, isLoading, error }) {
   return (
     <div className="report-display-container">
       <div className="report-header">
-        <h2>분석 결과</h2>
+        <h2>🎨 현대미술 작가 평가 리포트</h2>
       </div>
       <div className="report-content">
         {isLoading && (
@@ -14,14 +14,14 @@ function ReportDisplay({ result, isLoading, error }) {
             <div className="loading-spinner">
               <div className="spinner"></div>
             </div>
-            <p>AI가 이미지를 분석하고 있습니다...</p>
-            <p className="loading-sub">잠시만 기다려주세요. 보통 30초 내외로 완료됩니다.</p>
+            <p>AI가 작품을 분석하고 있습니다...</p>
+            <p className="loading-sub">작가 식별 및 4대 축 평가 진행 중 (30초 내외 소요)</p>
           </div>
         )}
 
         {error && !isLoading && (
           <div className="error-display">
-            <h3>⚠️ 오류 발생</h3>
+            <h3>⚠️ 분석 오류</h3>
             <p className="error-text">{error}</p>
           </div>
         )}
@@ -30,7 +30,7 @@ function ReportDisplay({ result, isLoading, error }) {
           <div className="analysis-results">
             <div className="result-metadata">
               <p className="file-info">
-                <strong>파일명:</strong> {result.fileName}
+                <strong>분석 파일:</strong> {result.fileName}
               </p>
               {result.completedAt && (
                 <p className="completion-time">
@@ -39,94 +39,210 @@ function ReportDisplay({ result, isLoading, error }) {
               )}
             </div>
 
+            {/* 투자 리포트 요약 */}
             <div className="natural-language-report">
-              <h3>✨ AI 분석 요약</h3>
+              <h3>📋 투자 어드바이저 리포트</h3>
               <div className="summary-box">
-                <p className="report-text">{result.summary}</p>
+                <pre className="report-text">{result.summary}</pre>
               </div>
             </div>
 
-            <div className="json-report">
-              <h3>📊 상세 분석 데이터</h3>
+            {/* 작가 식별 섹션 */}
+            {result.jsonResult?.artist_identification && (
+              <div className="artist-identification">
+                <h3>🎭 작가 식별</h3>
+                <div className="artist-card">
+                  <div className="artist-name">
+                    <strong>작가명:</strong> {result.jsonResult.artist_identification.name}
+                  </div>
+                  <div className="confidence-badge">
+                    <span className={`confidence-level ${result.jsonResult.artist_identification.confidence}`}>
+                      확신도: {result.jsonResult.artist_identification.confidence.toUpperCase()}
+                    </span>
+                  </div>
+                  <div className="reasoning">
+                    <strong>식별 근거:</strong> {result.jsonResult.artist_identification.reasoning}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 4대 축 평가 레이더 차트 */}
+            {result.jsonResult?.four_pillars_analysis && (
+              <div className="four-pillars-analysis">
+                <h3>📊 4대 축 평가</h3>
+                <div className="pillars-grid">
+                  <div className="pillar-item institution">
+                    <div className="pillar-header">
+                      <h4>🏛️ 제도 (Institution)</h4>
+                      <span className="score">{result.jsonResult.four_pillars_analysis.institution.score}/100</span>
+                    </div>
+                    <div className="score-bar">
+                      <div 
+                        className="score-fill institution-fill" 
+                        style={{width: `${result.jsonResult.four_pillars_analysis.institution.score}%`}}
+                      ></div>
+                    </div>
+                    <p className="pillar-summary">{result.jsonResult.four_pillars_analysis.institution.summary}</p>
+                    <div className="key-indicators">
+                      {result.jsonResult.four_pillars_analysis.institution.key_indicators?.map((indicator, index) => (
+                        <span key={index} className="indicator-tag">{indicator}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pillar-item academia">
+                    <div className="pillar-header">
+                      <h4>🎓 학술 (Academia)</h4>
+                      <span className="score">{result.jsonResult.four_pillars_analysis.academia.score}/100</span>
+                    </div>
+                    <div className="score-bar">
+                      <div 
+                        className="score-fill academia-fill" 
+                        style={{width: `${result.jsonResult.four_pillars_analysis.academia.score}%`}}
+                      ></div>
+                    </div>
+                    <p className="pillar-summary">{result.jsonResult.four_pillars_analysis.academia.summary}</p>
+                    <div className="key-indicators">
+                      {result.jsonResult.four_pillars_analysis.academia.key_indicators?.map((indicator, index) => (
+                        <span key={index} className="indicator-tag">{indicator}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pillar-item discourse">
+                    <div className="pillar-header">
+                      <h4>💬 담론 (Discourse)</h4>
+                      <span className="score">{result.jsonResult.four_pillars_analysis.discourse.score}/100</span>
+                    </div>
+                    <div className="score-bar">
+                      <div 
+                        className="score-fill discourse-fill" 
+                        style={{width: `${result.jsonResult.four_pillars_analysis.discourse.score}%`}}
+                      ></div>
+                    </div>
+                    <p className="pillar-summary">{result.jsonResult.four_pillars_analysis.discourse.summary}</p>
+                    <div className="key-indicators">
+                      {result.jsonResult.four_pillars_analysis.discourse.key_indicators?.map((indicator, index) => (
+                        <span key={index} className="indicator-tag">{indicator}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pillar-item network">
+                    <div className="pillar-header">
+                      <h4>🌐 네트워크 (Network)</h4>
+                      <span className="score">{result.jsonResult.four_pillars_analysis.network.score}/100</span>
+                    </div>
+                    <div className="score-bar">
+                      <div 
+                        className="score-fill network-fill" 
+                        style={{width: `${result.jsonResult.four_pillars_analysis.network.score}%`}}
+                      ></div>
+                    </div>
+                    <p className="pillar-summary">{result.jsonResult.four_pillars_analysis.network.summary}</p>
+                    <div className="key-indicators">
+                      {result.jsonResult.four_pillars_analysis.network.key_indicators?.map((indicator, index) => (
+                        <span key={index} className="indicator-tag">{indicator}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 종합 점수 */}
+                <div className="total-score">
+                  <h4>📈 종합 평가 점수</h4>
+                  <div className="total-score-display">
+                    {Math.round(
+                      (result.jsonResult.four_pillars_analysis.institution.score +
+                       result.jsonResult.four_pillars_analysis.academia.score +
+                       result.jsonResult.four_pillars_analysis.discourse.score +
+                       result.jsonResult.four_pillars_analysis.network.score) / 4
+                    )}/100
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 작품 상세 정보 */}
+            {result.jsonResult?.artwork_details && (
+              <div className="artwork-details">
+                <h3>🖼️ 작품 상세 정보</h3>
+                <div className="artwork-grid">
+                  <div className="artwork-item">
+                    <strong>추정 작품명:</strong> {result.jsonResult.artwork_details.title_estimate}
+                  </div>
+                  <div className="artwork-item">
+                    <strong>제작 시기:</strong> {result.jsonResult.artwork_details.period}
+                  </div>
+                  <div className="artwork-item">
+                    <strong>재료/기법:</strong> {result.jsonResult.artwork_details.medium}
+                  </div>
+                  <div className="artwork-item">
+                    <strong>미술 사조:</strong> {result.jsonResult.artwork_details.style_movement}
+                  </div>
+                </div>
+                {result.jsonResult.artwork_details.visual_elements && (
+                  <div className="visual-elements">
+                    <strong>주요 시각 요소:</strong>
+                    <div className="elements-tags">
+                      {result.jsonResult.artwork_details.visual_elements.map((element, index) => (
+                        <span key={index} className="element-tag">{element}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 시장 포지션 */}
+            {result.jsonResult?.market_position && (
+              <div className="market-position">
+                <h3>💰 시장 포지션 & 투자 등급</h3>
+                <div className="market-grid">
+                  <div className="market-item">
+                    <strong>경력 단계:</strong> 
+                    <span className={`career-stage ${result.jsonResult.market_position.career_stage}`}>
+                      {result.jsonResult.market_position.career_stage}
+                    </span>
+                  </div>
+                  <div className="market-item">
+                    <strong>추정 가격대:</strong> {result.jsonResult.market_position.price_range_usd}
+                  </div>
+                  <div className="market-item">
+                    <strong>시장 트렌드:</strong> 
+                    <span className={`trend ${result.jsonResult.market_position.trend}`}>
+                      {result.jsonResult.market_position.trend}
+                    </span>
+                  </div>
+                  <div className="market-item">
+                    <strong>투자 등급:</strong> 
+                    <span className={`investment-rating rating-${result.jsonResult.market_position.investment_rating?.split('-')[0]}`}>
+                      {result.jsonResult.market_position.investment_rating}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 상세 JSON 데이터 (접기/펼치기) */}
+            <details className="json-report">
+              <summary>📄 상세 JSON 데이터 보기</summary>
               <div className="json-container">
                 <pre className="json-display">
                   {JSON.stringify(result.jsonResult, null, 2)}
                 </pre>
               </div>
-              
-              {result.jsonResult && (
-                <div className="parsed-details">
-                  <div className="detail-grid">
-                    {result.jsonResult.mainSubject && (
-                      <div className="detail-item">
-                        <strong>주요 주제:</strong> {result.jsonResult.mainSubject}
-                      </div>
-                    )}
-                    {result.jsonResult.mood && (
-                      <div className="detail-item">
-                        <strong>분위기:</strong> {result.jsonResult.mood}
-                      </div>
-                    )}
-                    {result.jsonResult.style && (
-                      <div className="detail-item">
-                        <strong>스타일:</strong> {result.jsonResult.style}
-                      </div>
-                    )}
-                    {result.jsonResult.quality && (
-                      <div className="detail-item">
-                        <strong>품질:</strong> {result.jsonResult.quality}
-                      </div>
-                    )}
-                  </div>
-                  
-                  {result.jsonResult.colors && result.jsonResult.colors.length > 0 && (
-                    <div className="color-palette">
-                      <strong>색상 팔레트:</strong>
-                      <div className="colors">
-                        {result.jsonResult.colors.map((color, index) => (
-                          <span key={index} className="color-tag">
-                            {color}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  
-                  {result.jsonResult.objects && result.jsonResult.objects.length > 0 && (
-                    <div className="objects-list">
-                      <strong>감지된 객체:</strong>
-                      <div className="objects">
-                        {result.jsonResult.objects.map((object, index) => (
-                          <span key={index} className="object-tag">
-                            {object}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  
-                  {result.jsonResult.suggestions && result.jsonResult.suggestions.length > 0 && (
-                    <div className="suggestions">
-                      <strong>활용 제안:</strong>
-                      <ul>
-                        {result.jsonResult.suggestions.map((suggestion, index) => (
-                          <li key={index}>{suggestion}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
+            </details>
           </div>
         )}
 
         {!result && !isLoading && !error && (
           <div className="empty-state">
-            <div className="empty-icon">📷</div>
-            <h3>이미지 분석 준비 완료</h3>
-            <p>위에서 이미지를 선택하고 '분석 시작' 버튼을 클릭하세요.</p>
-            <p className="empty-sub">AI가 이미지를 자세히 분석하여 유용한 정보를 제공합니다.</p>
+            <div className="empty-icon">🎨</div>
+            <h3>현대미술 작품 분석 준비 완료</h3>
+            <p>작품 이미지를 업로드하여 작가 식별 및 4대 축 평가를 시작하세요.</p>
+            <p className="empty-sub">AI가 제도·학술·담론·네트워크 관점에서 종합 분석합니다.</p>
           </div>
         )}
       </div>
