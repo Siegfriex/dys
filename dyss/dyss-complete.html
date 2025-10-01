@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dys - Dys is your style</title>
+    <link rel="stylesheet" href="dyss-unified.css">
+    <link rel="stylesheet" href="DYS/dyss-styles.css">
+    <link rel="stylesheet" href="DYS/dyss-components.css">
+    <link rel="stylesheet" href="DYS/dyss-animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="dyss-nav" id="mainNav">
+        <div class="dyss-container">
+            <div class="dyss-nav__content">
+                <div class="dyss-nav__brand">
+                    <a href="#home" class="dyss-logo">dys</a>
+                </div>
+                <div class="dyss-nav__menu" id="navMenu">
+                    <a href="#home" class="dyss-nav__link active" data-page="home">Home</a>
+                    <a href="#studio" class="dyss-nav__link" data-page="studio">Studio</a>
+                    <a href="#search" class="dyss-nav__link" data-page="search">Search</a>
+                    <a href="#archive" class="dyss-nav__link" data-page="archive">Archive</a>
+                    <a href="#me" class="dyss-nav__link" data-page="me">Me</a>
+                    <a href="#pricing" class="dyss-nav__link" data-page="pricing">Pricing</a>
+                    <a href="#auth" class="dyss-nav__link dyss-btn dyss-btn--primary dyss-btn--small" data-page="auth">로그인</a>
+                </div>
+                <button class="dyss-nav__toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dyss-main">
+        <!-- Home Page -->
+        <section id="home" class="dyss-page dyss-page--active">
+            <!-- Hero Section -->
+            <div class="dyss-hero">
+                <div class="dyss-hero__background"></div>
+                <div class="dyss-hero__content dyss-fade-in">
+                    <h1 class="dyss-hero__title">Dys is your style</h1>
+                    <p class="dyss-hero__subtitle">AI 기반 디자인 분석으로 당신만의 미학적 여정을 시작하세요</p>
+                    <div class="dyss-hero__actions">
+                        <button class="dyss-btn dyss-btn--primary dyss-btn--large" onclick="navigateTo('studio')">
+                            지금 시작하기
+                        </button>
+                        <button class="dyss-btn dyss-btn--secondary dyss-btn--large" onclick="scrollToSection('features')">
+                            더 알아보기
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="dyss-features" id="features">
+                <div class="dyss-container">
+                    <div class="dyss-features__header dyss-fade-in">
+                        <h2 class="dyss-h2">핵심 기능</h2>
+                        <p class="dyss-lead">AI 기반 디자인 분석의 모든 것</p>
+                    </div>
+                    
+                    <div class="dyss-features__grid">
+                        <div class="dyss-card dyss-feature-card dyss-slide-in-left">
+                            <div class="dyss-card__body">
+                                <div class="dyss-feature-icon">🎨</div>
+                                <h3 class="dyss-h4">미학 분석 (Appraiser)</h3>
+                                <p class="dyss-body">색상, 구성, 균형을 AI가 정밀 분석하여 미학적 점수를 제공합니다</p>
+                                <div class="dyss-feature-stats">
+                                    <span class="dyss-stat">정확도 95%</span>
+                                    <span class="dyss-stat">실시간 분석</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dyss-card dyss-feature-card dyss-fade-in" style="animation-delay: 0.2s;">
+                            <div class="dyss-card__body">
+                                <div class="dyss-feature-icon">🔍</div>
+                                <h3 class="dyss-h4">원형 진단 (Explorer)</h3>
+                                <p class="dyss-body">벡터 기반 이미지 유사성 탐색으로 디자인 원형을 발견합니다</p>
+                                <div class="dyss-feature-stats">
+                                    <span class="dyss-stat">1M+ 이미지</span>
+                                    <span class="dyss-stat">벡터 검색</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dyss-card dyss-feature-card dyss-slide-in-right">
+                            <div class="dyss-card__body">
+                                <div class="dyss-feature-icon">📊</div>
+                                <h3 class="dyss-h4">성장 추적</h3>
+                                <p class="dyss-body">디자인 여정과 스타일 변화를 시각화하여 성장을 추적합니다</p>
+                                <div class="dyss-feature-stats">
+                                    <span class="dyss-stat">개인화 분석</span>
+                                    <span class="dyss-stat">트렌드 예측</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="dyss-how-it-works">
+                <div class="dyss-container">
+                    <div class="dyss-how-it-works__header dyss-fade-in">
+                        <h2 class="dyss-h2">어떻게 작동하나요?</h2>
+                        <p class="dyss-lead">3단계로 완성되는 디자인 스타일 분석</p>
+                    </div>
+                    
+                    <div class="dyss-steps">
+                        <div class="dyss-step dyss-fade-in" data-step="1">
+                            <div class="dyss-step__number">01</div>
+                            <div class="dyss-step__content">
+                                <h3 class="dyss-h4">업로드 & 분석</h3>
+                                <p class="dyss-body">디자인 파일을 업로드하면 AI가 자동으로 색상, 구성, 균형을 분석합니다</p>
+                            </div>
+                            <div class="dyss-step__visual">
+                                <div class="dyss-upload-preview"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="dyss-step dyss-fade-in" data-step="2" style="animation-delay: 0.3s;">
+                            <div class="dyss-step__number">02</div>
+                            <div class="dyss-step__content">
+                                <h3 class="dyss-h4">결과 & 인사이트</h3>
+                                <p class="dyss-body">미학 점수와 원형 진단 결과를 받고, 유사한 디자인을 탐색합니다</p>
+                            </div>
+                            <div class="dyss-step__visual">
+                                <div class="dyss-result-preview"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="dyss-step dyss-fade-in" data-step="3" style="animation-delay: 0.6s;">
+                            <div class="dyss-step__number">03</div>
+                            <div class="dyss-step__content">
+                                <h3 class="dyss-h4">성장 & 큐레이션</h3>
+                                <p class="dyss-body">개인 아카이브에서 성장을 추적하고 맞춤형 추천을 받습니다</p>
+                            </div>
+                            <div class="dyss-step__visual">
+                                <div class="dyss-growth-preview"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="dyss-cta">
+                <div class="dyss-container">
+                    <div class="dyss-cta__content dyss-fade-in">
+                        <h2 class="dyss-h2">지금 시작해보세요</h2>
+                        <p class="dyss-lead">AI가 분석하는 당신만의 디자인 스타일</p>
+                        <div class="dyss-cta__actions">
+                            <button class="dyss-btn dyss-btn--secondary dyss-btn--large" onclick="navigateTo('studio')">
+                                무료로 시작하기
+                            </button>
+                            <button class="dyss-btn dyss-btn--outline dyss-btn--large" onclick="navigateTo('pricing')">
+                                요금제 보기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Studio Page -->
+        <section id="studio" class="dyss-page">
+            <div class="dyss-container">
+                <div class="dyss-studio__header dyss-fade-in">
+                    <h1 class="dyss-h1">디자인 스튜디오</h1>
+                    <p class="dyss-lead">AI 기반 디자인 분석으로 당신의 작품을 진단해보세요</p>
+                </div>
+                
+                <div class="dyss-studio__content">
+                    <!-- Upload Zone -->
+                    <div class="dyss-upload-section dyss-fade-in">
+                        <div class="dyss-upload-zone" id="uploadZone">
+                            <div class="dyss-upload-zone__icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                                </svg>
+                            </div>
+                            <h3 class="dyss-upload-zone__title">디자인 파일을 업로드하세요</h3>
+                            <p class="dyss-upload-zone__description">드래그 앤 드롭하거나 클릭하여 파일을 선택하세요</p>
+                            <p class="dyss-upload-zone__formats">지원 형식: JPG, PNG, PDF, AI, PSD</p>
+                            <input type="file" id="fileInput" name="fileInput" class="dyss-upload-zone__input" multiple accept="image/*,.pdf,.ai,.psd">
+                        </div>
+                    </div>
+
+                    <!-- Analysis Progress -->
+                    <div class="dyss-analysis-progress" id="analysisProgress" style="display: none;">
+                        <div class="dyss-progress-container">
+                            <div class="dyss-progress-bar">
+                                <div class="dyss-progress-fill" id="progressFill"></div>
+                            </div>
+                            <p class="dyss-progress-text" id="progressText">분석 중...</p>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="dyss-results-section" id="resultsSection" style="display: none;">
+                        <h2 class="dyss-h3">분석 결과</h2>
+                        <div class="dyss-results-grid" id="resultsGrid">
+                            <!-- Results will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Detail Panel -->
+                    <div class="dyss-detail-panel" id="detailPanel">
+                        <div class="dyss-detail-panel__header">
+                            <h3 class="dyss-h4">상세 분석</h3>
+                            <button class="dyss-detail-panel__close" id="closePanelBtn">&times;</button>
+                        </div>
+                        <div class="dyss-detail-panel__content" id="panelContent">
+                            <!-- Content populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Page -->
+        <section id="search" class="dyss-page">
+            <div class="dyss-container">
+                <div class="dyss-search__header dyss-fade-in">
+                    <h1 class="dyss-h1">이미지 검색</h1>
+                    <p class="dyss-lead">벡터 기반 유사 이미지 탐색</p>
+                </div>
+                
+                <div class="dyss-search__content">
+                    <div class="dyss-search__filters">
+                        <h3 class="dyss-h4">검색 필터</h3>
+                        <div class="dyss-filter-group">
+                            <label class="dyss-label" for="categoryFilter">카테고리</label>
+                            <select class="dyss-input" id="categoryFilter" name="categoryFilter">
+                                <option value="">전체</option>
+                                <option value="ui">UI 디자인</option>
+                                <option value="branding">브랜딩</option>
+                                <option value="illustration">일러스트</option>
+                                <option value="photography">사진</option>
+                            </select>
+                        </div>
+                        <div class="dyss-filter-group">
+                            <label class="dyss-label">색상</label>
+                            <div class="dyss-color-picker" id="colorPicker">
+                                <div class="dyss-color-option" data-color="red" style="background: #EF4444;"></div>
+                                <div class="dyss-color-option" data-color="blue" style="background: #3B82F6;"></div>
+                                <div class="dyss-color-option" data-color="green" style="background: #10B981;"></div>
+                                <div class="dyss-color-option" data-color="purple" style="background: #8B5CF6;"></div>
+                                <div class="dyss-color-option" data-color="yellow" style="background: #F59E0B;"></div>
+                            </div>
+                        </div>
+                        <div class="dyss-filter-group">
+                            <label class="dyss-label">스타일</label>
+                            <div class="dyss-checkbox-group">
+                                <label class="dyss-checkbox" for="style-minimal">
+                                    <input type="checkbox" id="style-minimal" name="style" value="minimal"> 미니멀
+                                </label>
+                                <label class="dyss-checkbox" for="style-modern">
+                                    <input type="checkbox" id="style-modern" name="style" value="modern"> 모던
+                                </label>
+                                <label class="dyss-checkbox" for="style-classic">
+                                    <input type="checkbox" id="style-classic" name="style" value="classic"> 클래식
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dyss-search__results">
+                        <div class="dyss-search-grid" id="searchResults">
+                            <!-- Search results populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Archive Page -->
+        <section id="archive" class="dyss-page">
+            <div class="dyss-container">
+                <div class="dyss-archive__header dyss-fade-in">
+                    <h1 class="dyss-h1">나의 아카이브</h1>
+                    <p class="dyss-lead">디자인 여정과 성장을 추적하세요</p>
+                </div>
+                
+                <div class="dyss-archive__nav">
+                    <button class="dyss-btn dyss-btn--secondary active" data-archive-tab="dashboard">대시보드</button>
+                    <button class="dyss-btn dyss-btn--secondary" data-archive-tab="works">작품</button>
+                    <button class="dyss-btn dyss-btn--secondary" data-archive-tab="collections">컬렉션</button>
+                </div>
+
+                <!-- Dashboard Tab -->
+                <div class="dyss-archive__tab active" id="dashboard">
+                    <div class="dyss-metrics-row">
+                        <div class="dyss-card dyss-metric-card dyss-scale-in">
+                            <div class="dyss-card__body">
+                                <h3 class="dyss-h4">총 분석 횟수</h3>
+                                <div class="dyss-metric-value" data-count="24">0</div>
+                                <div class="dyss-metric-change positive">+15% 이번 달</div>
+                            </div>
+                        </div>
+                        <div class="dyss-card dyss-metric-card dyss-scale-in" style="animation-delay: 0.1s;">
+                            <div class="dyss-card__body">
+                                <h3 class="dyss-h4">평균 점수</h3>
+                                <div class="dyss-metric-value" data-count="82.5">0</div>
+                                <div class="dyss-metric-change positive">+5.2% 향상</div>
+                            </div>
+                        </div>
+                        <div class="dyss-card dyss-metric-card dyss-scale-in" style="animation-delay: 0.2s;">
+                            <div class="dyss-card__body">
+                                <h3 class="dyss-h4">즐겨찾기</h3>
+                                <div class="dyss-metric-value" data-count="12">0</div>
+                                <div class="dyss-metric-change neutral">변화 없음</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dyss-chart-section">
+                        <div class="dyss-card">
+                            <div class="dyss-card__header">
+                                <h3 class="dyss-h4">점수 변화 추이</h3>
+                            </div>
+                            <div class="dyss-card__body">
+                                <div class="dyss-chart" id="scoreChart">
+                                    <!-- Chart will be rendered here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Works Tab -->
+                <div class="dyss-archive__tab" id="works">
+                    <div class="dyss-works-grid" id="worksGrid">
+                        <!-- Works populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Collections Tab -->
+                <div class="dyss-archive__tab" id="collections">
+                    <div class="dyss-collections-grid" id="collectionsGrid">
+                        <!-- Collections populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Me Page -->
+        <section id="me" class="dyss-page">
+            <div class="dyss-container">
+                <div class="dyss-me__header dyss-fade-in">
+                    <h1 class="dyss-h1">나의 프로필</h1>
+                    <p class="dyss-lead">개인 성향과 디자인 히스토리</p>
+                </div>
+                
+                <div class="dyss-me__nav">
+                    <button class="dyss-btn dyss-btn--secondary active" data-me-tab="profile">프로필</button>
+                    <button class="dyss-btn dyss-btn--secondary" data-me-tab="history">히스토리</button>
+                </div>
+
+                <!-- Profile Tab -->
+                <div class="dyss-me__tab active" id="profile">
+                    <div class="dyss-profile-section">
+                        <div class="dyss-card dyss-profile-card">
+                            <div class="dyss-card__body">
+                                <div class="dyss-profile-avatar">
+                                    <div class="dyss-avatar">👤</div>
+                                </div>
+                                <h3 class="dyss-h4">디자이너</h3>
+                                <p class="dyss-body">UI/UX 디자인 전문</p>
+                                <div class="dyss-profile-stats">
+                                    <div class="dyss-stat-item">
+                                        <span class="dyss-stat-value">24</span>
+                                        <span class="dyss-stat-label">분석</span>
+                                    </div>
+                                    <div class="dyss-stat-item">
+                                        <span class="dyss-stat-value">82.5</span>
+                                        <span class="dyss-stat-label">평균 점수</span>
+                                    </div>
+                                    <div class="dyss-stat-item">
+                                        <span class="dyss-stat-value">12</span>
+                                        <span class="dyss-stat-label">컬렉션</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dyss-card dyss-style-analysis">
+                            <div class="dyss-card__header">
+                                <h3 class="dyss-h4">스타일 분석</h3>
+                            </div>
+                            <div class="dyss-card__body">
+                                <div class="dyss-style-radar" id="styleRadar">
+                                    <!-- Radar chart will be rendered here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div class="dyss-me__tab" id="history">
+                    <div class="dyss-history-timeline" id="historyTimeline">
+                        <!-- Timeline populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Page -->
+        <section id="pricing" class="dyss-page">
+            <div class="dyss-container">
+                <div class="dyss-pricing__header dyss-fade-in">
+                    <h1 class="dyss-h1">요금제</h1>
+                    <p class="dyss-lead">당신에게 맞는 플랜을 선택하세요</p>
+                </div>
+                
+                <div class="dyss-pricing__grid">
+                    <div class="dyss-card dyss-pricing-card dyss-scale-in">
+                        <div class="dyss-card__header">
+                            <h3 class="dyss-h4">Basic</h3>
+                            <div class="dyss-price">무료</div>
+                        </div>
+                        <div class="dyss-card__body">
+                            <ul class="dyss-feature-list">
+                                <li>월 5회 분석</li>
+                                <li>기본 미학 점수</li>
+                                <li>커뮤니티 지원</li>
+                                <li>기본 아카이브</li>
+                            </ul>
+                        </div>
+                        <div class="dyss-card__footer">
+                            <button class="dyss-btn dyss-btn--secondary dyss-btn--full">시작하기</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dyss-card dyss-pricing-card dyss-pricing-card--featured dyss-scale-in" style="animation-delay: 0.2s;">
+                        <div class="dyss-pricing-badge">인기</div>
+                        <div class="dyss-card__header">
+                            <h3 class="dyss-h4">Pro</h3>
+                            <div class="dyss-price">₩29,000<span>/월</span></div>
+                        </div>
+                        <div class="dyss-card__body">
+                            <ul class="dyss-feature-list">
+                                <li>무제한 분석</li>
+                                <li>고급 미학 분석</li>
+                                <li>원형 진단 (Explorer)</li>
+                                <li>유사 이미지 검색</li>
+                                <li>상세 인사이트</li>
+                                <li>우선 지원</li>
+                            </ul>
+                        </div>
+                        <div class="dyss-card__footer">
+                            <button class="dyss-btn dyss-btn--primary dyss-btn--full">지금 시작</button>
+                        </div>
+                    </div>
+
+                    <div class="dyss-card dyss-pricing-card dyss-scale-in" style="animation-delay: 0.4s;">
+                        <div class="dyss-card__header">
+                            <h3 class="dyss-h4">Enterprise</h3>
+                            <div class="dyss-price">₩99,000<span>/월</span></div>
+                        </div>
+                        <div class="dyss-card__body">
+                            <ul class="dyss-feature-list">
+                                <li>Pro 모든 기능</li>
+                                <li>스타일 Suite 접근</li>
+                                <li>Ontology Viewer</li>
+                                <li>Knowledge Graph</li>
+                                <li>Adaptive Tuning</li>
+                                <li>Context Tools</li>
+                                <li>전담 지원</li>
+                            </ul>
+                        </div>
+                        <div class="dyss-card__footer">
+                            <button class="dyss-btn dyss-btn--secondary dyss-btn--full">문의하기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auth Page -->
+        <section id="auth" class="dyss-page">
+            <div class="dyss-container">
+                <div class="dyss-auth__content">
+                    <div class="dyss-auth__form-container dyss-fade-in">
+                        <div class="dyss-auth__header">
+                            <h2 class="dyss-h2">로그인</h2>
+                            <p class="dyss-body">dys에서 당신의 스타일을 발견하세요</p>
+                        </div>
+
+                        <form class="dyss-auth__form" id="authForm">
+                            <div class="dyss-form-group">
+                                <label class="dyss-label" for="email">이메일</label>
+                                <input type="email" id="email" name="email" class="dyss-input" placeholder="your@email.com" required>
+                            </div>
+                            <div class="dyss-form-group">
+                                <label class="dyss-label" for="password">비밀번호</label>
+                                <input type="password" id="password" name="password" class="dyss-input" placeholder="••••••••" required>
+                            </div>
+                            <div class="dyss-form-group dyss-form-group--checkbox">
+                                <label class="dyss-checkbox" for="rememberMe">
+                                    <input type="checkbox" id="rememberMe" name="rememberMe"> 로그인 상태 유지
+                                </label>
+                            </div>
+                            <button type="submit" class="dyss-btn dyss-btn--primary dyss-btn--full">로그인</button>
+                        </form>
+
+                        <div class="dyss-auth__divider">
+                            <span>또는</span>
+                        </div>
+
+                        <div class="dyss-auth__social">
+                            <button class="dyss-btn dyss-btn--social dyss-btn--full">
+                                <span class="dyss-social-icon">G</span>
+                                Google로 계속하기
+                            </button>
+                        </div>
+
+                        <div class="dyss-auth__footer">
+                            <p class="dyss-body">
+                                계정이 없으신가요? 
+                                <a href="#" class="dyss-link" id="signupLink">회원가입</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dyss-footer">
+        <div class="dyss-container">
+            <div class="dyss-footer__content">
+                <div class="dyss-footer__brand">
+                    <div class="dyss-logo">dys</div>
+                    <p class="dyss-body">당신의 스타일을 분석하는 AI 플랫폼</p>
+                </div>
+                <div class="dyss-footer__links">
+                    <div class="dyss-footer__column">
+                        <h4 class="dyss-h5">제품</h4>
+                        <a href="#studio" class="dyss-footer__link">Studio</a>
+                        <a href="#search" class="dyss-footer__link">Search</a>
+                        <a href="#archive" class="dyss-footer__link">Archive</a>
+                    </div>
+                    <div class="dyss-footer__column">
+                        <h4 class="dyss-h5">지원</h4>
+                        <a href="#" class="dyss-footer__link">도움말</a>
+                        <a href="#" class="dyss-footer__link">문의하기</a>
+                        <a href="#" class="dyss-footer__link">API 문서</a>
+                    </div>
+                    <div class="dyss-footer__column">
+                        <h4 class="dyss-h5">회사</h4>
+                        <a href="#" class="dyss-footer__link">소개</a>
+                        <a href="#" class="dyss-footer__link">블로그</a>
+                        <a href="#" class="dyss-footer__link">채용</a>
+                    </div>
+                </div>
+            </div>
+            <div class="dyss-footer__bottom">
+                <p class="dyss-body">&copy; 2024 dys. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="dyss-loading-overlay" id="loadingOverlay">
+        <div class="dyss-loading-spinner"></div>
+        <p class="dyss-loading-text">로딩 중...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="DYS/dyss-interactions.js"></script>
+    <script src="DYS/dyss-animations.js"></script>
+    <script src="DYS/dyss-charts.js"></script>
+</body>
+</html>
