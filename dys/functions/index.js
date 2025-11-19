@@ -44,7 +44,10 @@ exports.helloWorld = onRequest(
 // OpenAI integration test function
 // Accesses the secret key from Secret Manager
 exports.testOpenAI = onCall(
-    {secrets: [openaiApiKey]},
+    {
+      region: "asia-northeast3",
+      secrets: [openaiApiKey],
+    },
     async (request) => {
       const apiKey = openaiApiKey.value();
       if (!apiKey) {
